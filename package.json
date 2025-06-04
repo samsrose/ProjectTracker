@@ -1,0 +1,47 @@
+{
+  "name": "timetracker",
+  "version": "1.0.0",
+  "description": "A Kanban-style task tracker with time management",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "postinstall": "prisma generate",
+    "setup": "node scripts/setup-db.js",
+    "mongo:start": "./scripts/mongo-service.sh start",
+    "mongo:stop": "./scripts/mongo-service.sh stop",
+    "mongo:restart": "./scripts/mongo-service.sh restart",
+    "mongo:status": "./scripts/mongo-service.sh status"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.3.2",
+    "@prisma/client": "^5.7.0",
+    "date-fns": "^2.30.0",
+    "dotenv": "^16.5.0",
+    "lucide-react": "^0.294.0",
+    "next": "^15.0.0",
+    "react": "^18.3.1",
+    "react-beautiful-dnd": "^13.1.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.48.2",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.42",
+    "@types/react-beautiful-dnd": "^13.1.6",
+    "@types/react-dom": "^18.2.17",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.55.0",
+    "eslint-config-next": "^15.0.0",
+    "postcss": "^8.4.32",
+    "prisma": "^5.7.0",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.2"
+  }
+}

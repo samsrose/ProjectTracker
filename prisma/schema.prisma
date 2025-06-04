@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+model Task {
+    id          String     @id @default(auto()) @map("_id") @db.ObjectId
+    title       String
+    description String?
+    status      TaskStatus @default(TODO)
+    priority    Priority   @default(MEDIUM)
+    createdAt   DateTime   @default(now())
+    updatedAt   DateTime   @updatedAt
+    dueDate     DateTime?
+
+    // Time tracking
+    timeEntries    TimeEntry[]
+    estimatedHours Float?
+
+    // Board and position
+    boardId  String @db.ObjectId
+    board    Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+    position Int    @default(0)
+
+    // Tags
+    tags String[]
+
+    @@map("tasks")
+}
+
+model Board {
+    id          String   @id @default(auto()) @map("_id") @db.ObjectId
+    name        String
+    description String?
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    tasks Task[]
+
+    @@map("boards")
+}
+
+model TimeEntry {
+    id     String @id @default(auto()) @map("_id") @db.ObjectId
+    taskId String @db.ObjectId
+    task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+    startTime   DateTime
+    endTime     DateTime?
+    duration    Float? // in hours
+    description String?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("time_entries")
+}
+
+enum TaskStatus {
+    TODO
+    IN_PROGRESS
+    IN_REVIEW
+    DONE
+}
+
+enum Priority {
+    LOW
+    MEDIUM
+    HIGH
+    URGENT
+}
