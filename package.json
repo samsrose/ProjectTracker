@@ -19,7 +19,7 @@
     "mongo:status": "./scripts/mongo-service.sh status"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.3.2",
+    "@hookform/resolvers": "^5.2.2",
     "@prisma/client": "^5.7.0",
     "date-fns": "^2.30.0",
     "dotenv": "^16.5.0",
